@@ -3,22 +3,76 @@ import 'package:quiz_dart/quiz_dart.dart' as quiz_dart;
 import 'dart:io';
 
 void main() {
-  print('====================================');
-  print('        QUIZ - DESAFIO 2 DART       ');
-  print('====================================');
+  print('-------------------------------------');
+  print('|        QUIZ - DESAFIO 2 DART       |');
+  print('-------------------------------------');
 
-  stdout.write('Qual é o seu nome, jogador(a)? ');
+  stdout.write('Qual é o seu nome, jogador(a)?\n(Aperte Enter caso não queira informar):  ');
   String? nome = stdin.readLineSync();
 
   if (nome == null || nome.trim().isEmpty) {
-    nome = 'Jogador(a)';
+    nome = 'Anonimo(a)';
   } else {
     nome = nome.trim();
   }
 
-  print('\nShow, $nome! Seja muito bem-vindo(a). Vamos começar!\n');
+  print('\nObrigado(a), $nome por está participando do quiz seja muito bem-vindo(a).\nO tema envolve o aprendizado de Dart. Vamos começar!\n');
+
+  // Obtém as perguntas do quiz sendo que cada pergunta é um Map contendo a pergunta, alternativas e a resposta correta
   final perguntas =  quiz_dart.obterPerguntas();
-  print('Total carregado: ${perguntas.length}');
-  print('Primeira pergunta: ${perguntas[0]['pergunta']}');
+
+  int acertos = 0;
+  
+  print('Total de perguntas carregadas: ${perguntas.length}\n');
+
+  // Exibe cada pergunta e suas alternativas por um laço for
+  for (var item in perguntas) {
+    print('------------------------------------');
+    print(item['pergunta']);
+
+    // Mostra cada alternativa (A, B, C, D)
+    Map alternativas = item['alternativas'];
+    alternativas.forEach((letra, texto) {
+      print('  $letra) $texto');
+    });
+  
+    // 1. Lê e valida a resposta do jogador
+    String resposta = '';
+    while (true) {
+      stdout.write('Sua resposta é qual dentre as alternativas?\n');
+      String? entrada = stdin.readLineSync(); // Lê a entrada do usuário resposta = entrada?.trim().toUpperCase() ?? ''; // Converte a resposta para maiúscula de forma a padronizar a validação
+
+      if (entrada != null) {
+        resposta = entrada.trim().toUpperCase(); // Converte a resposta para maiúscula de forma a padronizar a validação
+        if (['A', 'B', 'C', 'D'].contains(resposta)) { // Valida se a resposta está entre as alternativas válidas
+          break;
+        }
+      }
+      print('Opção inválida!\nDigite apenas as letras dadas a,b,c ou d || A, B, C ou D.');
+    }
+    // 2. Compara com o gabarito e atualiza o placar
+    if (resposta == item['correta']) {
+      print('Resposta certa!\n');
+      acertos++;
+    } else {
+      print('Não foi dessa vez... \nA resposta correta era ${item['correta']}.\n');
+    }
+  }
+
+
+  // 3. Placar final (fora do for) porque o laço já terminou e o jogador(a) respondeu todas as perguntas
+  
+  print('====================================');
+  print('  ===============================   ');
+  print('     =========================      ');
+  print('       ====================         ');
+  print('            ===========             ');
+  print('            FIM DE JOGO             ');
+  
+  print('------------------------------------');
+  print('            PLACAR FINAL            ');
+  print('------------------------------------');
+  print('Jogador(a): $nome');
+  print('Pontuação: $acertos de ${perguntas.length} acerto(s).');
   
 }
