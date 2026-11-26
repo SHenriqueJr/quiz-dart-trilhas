@@ -17,4 +17,8 @@ void main() {
   }
 
   print('\nShow, $nome! Seja muito bem-vindo(a). Vamos começar!\n');
+  final perguntas =  quiz_dart.obterPerguntas();
+  print('Total carregado: ${perguntas.length}');
+  print('Primeira pergunta: ${perguntas[0]['pergunta']}');
+  
 }
