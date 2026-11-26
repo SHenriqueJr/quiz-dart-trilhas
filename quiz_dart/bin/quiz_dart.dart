@@ -108,7 +108,7 @@ void main() {
 
   }
 
-
+print('\nObrigado por jogar, $nome! Ate a proxima.'); //mensagem final para o jogador(a) ao encerrar o quiz. fora do lop.
 
 
 
