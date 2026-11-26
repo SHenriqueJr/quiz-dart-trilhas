@@ -61,18 +61,27 @@ void main() {
 
 
   // 3. Placar final (fora do for) porque o laço já terminou e o jogador(a) respondeu todas as perguntas
+
+  // Mensagem final variando conforme o desempenho
+    String mensagemDesempenho;
+    if (acertos == perguntas.length) {
+      mensagemDesempenho = 'Gabaritou! Dominio total dos fundamentos de Dart!';
+    } else if (acertos >= 3) {
+      mensagemDesempenho = 'Muito bom! Voce mandou bem e esta no caminho certo.';
+    } else {
+      mensagemDesempenho = 'Boa tentativa! Vale revisar os conceitos e tentar de novo.';
+    }
   
   print('====================================');
   print('  ===============================   ');
   print('     =========================      ');
   print('       ====================         ');
   print('            ===========             ');
-  print('            FIM DE JOGO             ');
-  
+  print('            FIM DE JOGO             '); 
   print('------------------------------------');
   print('            PLACAR FINAL            ');
   print('------------------------------------');
   print('Jogador(a): $nome');
   print('Pontuação: $acertos de ${perguntas.length} acerto(s).');
-  
+  print('Desempenho: $mensagemDesempenho');
 }
