@@ -24,6 +24,7 @@ void main() {
       
     // Obtém as perguntas do quiz sendo que cada pergunta é um Map contendo a pergunta, alternativas e a resposta correta
     final perguntas =  quiz_dart.obterPerguntas(); //chama a função com o prefixo quiz_dart. sla o que mais pode ter dentro
+    perguntas.shuffle(); // Embaralha a lista de perguntas para que a ordem seja diferente a cada execução do quiz
     int acertos = 0;
     
     print('Total de perguntas carregadas: ${perguntas.length}\n');
